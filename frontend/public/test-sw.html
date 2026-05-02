@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SW Test</title>
+</head>
+<body>
+    <h1>Service Worker Test</h1>
+    <button onclick="registerSW()">Register Service Worker</button>
+    <div id="status"></div>
+
+    <script>
+        function registerSW() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => {
+                        document.getElementById('status').innerHTML = 
+                            '✅ SUCCESS: ' + reg.scope;
+                    })
+                    .catch(err => {
+                        document.getElementById('status').innerHTML = 
+                            '❌ ERROR: ' + err.message;
+                    });
+            } else {
+                document.getElementById('status').innerHTML = 
+                    '❌ Service Worker not supported';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "security.workspace.trust.enabled": true,
+  "security.workspace.trust.startupPrompt": "always",
+  "security.workspace.trust.banner": "always",
+  "security.workspace.trust.emptyWindow": true,
+  "snyk.advanced.autoSelectOrganization": true
+}

@@ -1,0 +1,27 @@
+// FIXED C238 ENDPOINT - accepts promotype parameter
+router.get("/get-c238-options", async (req, res) => {
+    try {
+        const { sku, promotype } = req.query;
+        if (!sku || !promotype) return res.json({ success: false, options: [] });
+        const query = `SELECT DISTINCT c238 as value FROM piamaintbl WHERE c220 = $1 AND promotype = $2 AND c238 IS NOT NULL AND c238 != '' AND startdate <= CURRENT_DATE AND enddate >= CURRENT_DATE AND statusx != 'deactivated' ORDER BY c238`;
+        const result = await pool.query(query, [sku.trim(), promotype.trim()]);
+        const options = result.rows.map(row => ({ value: row.value, description: row.value }));
+        res.json({ success: true, options });
+    } catch (error) {
+        res.status(500).json({ success: false, options: [] });
+    }
+});
+
+// FIXED C215 ENDPOINT - filters by c220, c238, promotype (NO c9 filter)
+router.get("/get-c215-options", async (req, res) => {
+    try {
+        const { sku, c238, promotype } = req.query;
+        if (!sku || !c238 || !promotype) return res.json({ success: false, c215Options: [] });
+        const query = `SELECT DISTINCT c215 as c215_value, c9 as sku, c10 as description FROM piamaintbl WHERE c220 = $1 AND c238 = $2 AND promotype = $3 AND c215 IS NOT NULL AND c215 != '' AND c215 != '0' AND c215 NOT ILIKE '%Parent%' AND startdate <= CURRENT_DATE AND enddate >= CURRENT_DATE AND statusx != 'deactivated' ORDER BY c215`;
+        const result = await pool.query(query, [sku.trim(), c238.trim(), promotype.trim()]);
+        const c215Options = result.rows.map(row => ({ value: row.c215_value, description: row.description || row.c215_value }));
+        res.json({ success: true, c215Options });
+    } catch (error) {
+        res.status(500).json({ success: false, c215Options: [] });
+    }
+});

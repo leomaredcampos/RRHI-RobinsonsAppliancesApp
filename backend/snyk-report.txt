@@ -1,0 +1,32 @@
+
+Testing /home/eon/Desktop/rrhiapp/backend...
+
+Tested 209 dependencies for known issues, found 2 issues, 4 vulnerable paths.
+
+
+Issues to fix by upgrading:
+
+  Upgrade nodemailer@8.0.4 to nodemailer@8.0.5 to fix
+  ✗ CRLF Injection (new) [Medium Severity][https://security.snyk.io/vuln/SNYK-JS-NODEMAILER-15930946] in nodemailer@8.0.4
+    introduced by nodemailer@8.0.4
+
+
+Issues with no direct upgrade or patch:
+  ✗ Missing Release of Resource after Effective Lifetime [Medium Severity][https://security.snyk.io/vuln/SNYK-JS-INFLIGHT-6095116] in inflight@1.0.6
+    introduced by exceljs@4.4.0 > archiver@5.3.2 > archiver-utils@2.1.0 > glob@7.2.3 > inflight@1.0.6 and 2 other path(s)
+  No upgrade or patch available
+
+
+
+Organization:      camposleomared
+Package manager:   npm
+Target file:       package-lock.json
+Project name:      backend
+Open source:       no
+Project path:      /home/eon/Desktop/rrhiapp/backend
+Licenses:          enabled
+
+
+
+You have reached your monthly limit of 200 private tests for your camposleomared org.
+To learn more about our plans and increase your tests limit visit https://snyk.io/plans.

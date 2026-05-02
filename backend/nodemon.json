@@ -1,0 +1,5 @@
+{
+  "ignore": ["uploads/", "*.pdf", "*.jpg", "*.xlsx", "*.csv"],
+  "watch": ["index.js", "routes/", "utils/", "middleware/", "routes-group-*.js"],
+  "ext": "js,json"
+}

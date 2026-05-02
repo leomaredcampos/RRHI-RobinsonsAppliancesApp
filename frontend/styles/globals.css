@@ -1,0 +1,88 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ========== ROBINSONS FONT DEFINITIONS ========== */
+@font-face {
+  font-family: 'Robinsons';
+  src: url('/fonts/Robinsons-Book.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Robinsons';
+  src: url('/fonts/Robinsons-Bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+/* ========== END FONT FACES ========== */
+
+
+/* ===============================
+   🔥 CRITICAL LAYOUT FIX
+   =============================== */
+html,
+body,
+#__next {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* ✅ KILLS GLOBAL SCROLL */
+}
+
+/* Prevent horizontal scroll */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   GLOBAL BODY STYLING
+   =============================== */
+body {
+  color: var(--foreground);
+  background: var(--background);
+
+  /* ROBINSONS ONLY - APPLIES TO ENTIRE APP */
+  font-family: 'Robinsons', sans-serif !important;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===============================
+   RESET / NORMALIZATION
+   =============================== */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===============================
+   DARK MODE SUPPORT
+   =============================== */
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
